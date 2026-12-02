@@ -18,9 +18,9 @@ public partial class Character_Melee : BasePlayerCharacter
 	{
 		base._Ready();
 
-		InitializeTimer(comboResetTimer, ComboResetTime, true, () => attackIndex = 0);
+		InitializeTimer(comboResetTimer, ComboResetTime, true, false, () => attackIndex = 0);
 		
-		InitializeTimer(ultimateAttackTimer, UltimateAttackDuration, true, () => ultimateAttackCooldownTimer.Start());
+		InitializeTimer(ultimateAttackTimer, UltimateAttackDuration, true, false, () => ultimateAttackCooldownTimer.Start());
 	}
 
 	public override void _PhysicsProcess(double delta)

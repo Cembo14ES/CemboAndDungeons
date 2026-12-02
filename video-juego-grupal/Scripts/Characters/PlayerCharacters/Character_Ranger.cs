@@ -1,16 +1,16 @@
 using Godot;
-using System;
 using System.Collections.Generic;
 
 public partial class Character_Ranger : BasePlayerCharacter
 {
+	[Export] public float spacebarInput;
 	
 	[ExportGroup("Main Attack")]
 	[Export] public float main_MaxChargeTime = 1;
 	[Export] public float main_MaxChargeDamageMultiplier = 2;
 	[Export] public float main_MaximunChargeForNoCharge = 10;
 	[Export] public float main_MinimunChargeForMaxCharge = 10;
-	private Timer main_ChargeTimer = new Timer();
+	public Timer main_ChargeTimer = new Timer();
 	private float main_ChargeDamageAmount;
 
 	[ExportGroup("Skill Attack")]
@@ -27,8 +27,11 @@ public partial class Character_Ranger : BasePlayerCharacter
 	private Attack_Ranger_MovementSkill movement_CurrentInstance;
 	private float movement_dragSpeed = 20;
 
+	[ExportGroup("Ultimate")]
+	[Export] public StatChangeResource ultimateBuff;
+
 	private CurrentAttackState currentAttackState = 0;
-	protected new enum CurrentAttackState { None = 0, NormalAttack = 1, SkillAttack = 2, movementSkill = 3, UltimateAttack = 4, ChargingNormalAttack = 5, MovementSkillClinged = 6 }
+	private new enum CurrentAttackState { None = 0, NormalAttack = 1, SkillAttack = 2, movementSkill = 3, UltimateAttack = 4, ChargingNormalAttack = 5, MovementSkillClinged = 6 }
 
 	public override void _Ready()
 	{
@@ -37,26 +40,26 @@ public partial class Character_Ranger : BasePlayerCharacter
 		SphereShape3D shape = (SphereShape3D) skill_RangeAreaShape.Shape;
 		shape.Radius = skill_AreaRadious;	
 
-		InitializeTimer(main_ChargeTimer, main_MaxChargeTime, true, () => main_ChargeDamageAmount = main_MaxChargeDamageMultiplier);
+		InitializeTimer(main_ChargeTimer, main_MaxChargeTime, true, false, () => main_ChargeDamageAmount = main_MaxChargeDamageMultiplier);
 
-		InitializeTimer(skill_AttackDelaysTimer, skill_DelayBettewnArrows, false, SkillAttackTimeout);
+		InitializeTimer(skill_AttackDelaysTimer, skill_DelayBettewnArrows, false, false, SkillAttackTimeout);
 	}
+
 	public override void _PhysicsProcess(double delta)
 	{
 		if (currentAttackState != CurrentAttackState.SkillAttack && currentAttackState != CurrentAttackState.movementSkill && currentAttackState != CurrentAttackState.MovementSkillClinged)
 		{
-			Movement(GetMovementDirection(), stats.MovementSpeed);
+			Movement(GetMovementDirection(), stats.MovementSpeed, delta);
 		}
 
 		else if (currentAttackState == CurrentAttackState.MovementSkillClinged)
 		{
-			Movement(Position.DirectionTo(movement_CurrentInstance.Position), movement_dragSpeed);
+			Movement(Position.DirectionTo(movement_CurrentInstance.Position), movement_dragSpeed, delta);
 
 			foreach(Area3D overlapingArea in movement_GrappleEndArea.GetOverlappingAreas())
 			{
-				if(overlapingArea.GetParent() == movement_CurrentInstance && movement_CurrentInstance.isClinged == true)
-				{
-					
+				if(overlapingArea.GetParent() == movement_CurrentInstance && movement_CurrentInstance.GetIsClinged() == true)
+				{			
 					movement_CurrentInstance.Die();
 					movement_CurrentInstance = null;
 					currentAttackState = CurrentAttackState.None;
@@ -127,6 +130,15 @@ public partial class Character_Ranger : BasePlayerCharacter
 		if (currentAttackState == CurrentAttackState.None && movementSkillCooldownEmpty && Input.IsActionJustPressed(InputActions.character_MovementSkill))
 		{
 			MovementSkill(this, CalculateMouseAimDirection(), Position);
+		}
+		if (currentAttackState == CurrentAttackState.None && ultimateAttackCooldownEmpty && Input.IsActionJustPressed(InputActions.character_UltimateAttack))
+		{
+			UltimateAttack(this, CalculateMouseAimDirection(), Position);
+		}
+
+		if (Input.IsActionPressed("spacebar_test") && IsOnFloor())
+		{
+			Velocity = new Vector3(Velocity.X, spacebarInput, Velocity.Z);
 		}
 
 		pointerArrow.Rotation = new Vector3(0, -CalculateMouseAimDirection() + Mathf.DegToRad(90), 0);
@@ -222,6 +234,15 @@ public partial class Character_Ranger : BasePlayerCharacter
 			GD.Print("[Movement Skill]: Attack has not clinged");
 			currentAttackState = CurrentAttackState.None;
 		}
+	}
+
+	/// <summary>
+	/// Realiza una ulti. Los hijos pueden sobreescribirlo.
+	/// </summary>
+	protected override void UltimateAttack(BaseCharacter owner, float directionAngle, Vector3 position)
+	{
+		GD.Print("[Ultimate]: Ultimate skill has started");
+		AddStatChange(ultimateBuff);
 	}
 
 	protected override Vector3 GetMovementDirection()

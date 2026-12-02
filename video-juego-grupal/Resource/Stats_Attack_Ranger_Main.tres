@@ -6,7 +6,6 @@
 script = ExtResource("1_xpo8o")
 AttackMultiplier = 1.0
 AttackNodeAliveTimeStat = 3.0
-HitboxNodeAliveTimeStat = 3.0
 attackTarget = 1
-projectileSpeed = 20.0
+projectileSpeed = 50.0
 metadata/_custom_type_script = "uid://dlxcwswxx3qe0"

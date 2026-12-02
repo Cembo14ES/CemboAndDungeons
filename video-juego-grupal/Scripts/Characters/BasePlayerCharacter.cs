@@ -39,13 +39,18 @@ public partial class BasePlayerCharacter : BaseCharacter
 			return;
 		}
 
-		InitializeTimer(regularAttackCooldownTimer, stats.RegularAttackCooldown, true, () => regularAttackCooldownEmpty = true);
+		SetupPlayerTimers();
+	}
 
-		InitializeTimer(skillAttackCooldownTimer, stats.SkillAttackCooldown, true, () => skillAttackCooldownEmpty = true);
+	protected override void SetupPlayerTimers()
+	{
+		InitializeTimer(regularAttackCooldownTimer, stats.RegularAttackCooldown, true, false, () => regularAttackCooldownEmpty = true);
 
-		InitializeTimer(movementSkillCooldownTimer, stats.movementSkillCooldown, true, () => movementSkillCooldownEmpty = true);
+		InitializeTimer(skillAttackCooldownTimer, stats.SkillAttackCooldown, true, false, () => skillAttackCooldownEmpty = true);
 
-		InitializeTimer(ultimateAttackCooldownTimer, stats.UltimateAttackCooldown, true, () => ultimateAttackCooldownEmpty = true);
+		InitializeTimer(movementSkillCooldownTimer, stats.MovementSkillCooldown, true, false, () => movementSkillCooldownEmpty = true);
+
+		InitializeTimer(ultimateAttackCooldownTimer, stats.UltimateAttackCooldown, true, false, () => ultimateAttackCooldownEmpty = true);
 	}
 
 	protected override void CheckExportedValues()

@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 public partial class BaseAttack : CharacterBody3D
 {
@@ -50,9 +51,6 @@ public partial class BaseAttack : CharacterBody3D
         {
             InitializeTimer(attackTimer, stats.AttackNodeAliveTimeStat, true, Die);
             attackTimer.Start();
-
-            InitializeTimer(hitboxTimer, stats.HitboxNodeAliveTimeStat, true, () => hitboxAreaShape.Disabled = false);
-            hitboxTimer.Start();
         }
 
         if (stats.projectileSpeed != 0) //EN caso de que el ataque sea un proyectil, esto desconecta su posicion con la de el personaje.
@@ -67,9 +65,9 @@ public partial class BaseAttack : CharacterBody3D
 
     protected virtual void OnAreaEntered(Area3D area)
     {
+        Debug.Print("Area Entered");
         if (area.GetParent() is BaseCharacter target && target.damageTrigger == area && target != owner) //Comprueba que el objetivo sea la hitbox de otro personaje.
             if (attackTargets.Contains(target) || attackTargets.Count == 0) //Comprueba que el personaje se aun objetivo.
-                
                 target.TakeDamage(stats.FinalDamage, attackDirectionAngle);
     }
 
@@ -133,11 +131,6 @@ public partial class BaseAttack : CharacterBody3D
         {
             GD.PushWarning($"{Name} Stats: El valor de AttackNodeAliveTimeStat es menor o igual a 0.");
             stats.AttackNodeAliveTimeStat = 1;
-        }
-        if (stats.HitboxNodeAliveTimeStat <= 0)
-        {
-            GD.PushWarning($"{Name} Stats: El valor de HitboxNodeAliveTimeStat es menor o igual a 0.");
-            stats.HitboxNodeAliveTimeStat = 1;
         }
         GD.Print($"{Name} Stats: AttackAlwaysActive is {stats.AttackAlwaysActive}");
         GD.Print($"{Name} Stats: attackTarget is {stats.attackTarget.ToString()}");

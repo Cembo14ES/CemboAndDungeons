@@ -1,12 +1,14 @@
 using Godot;
 using System;
+using System.Reflection.Metadata.Ecma335;
 
 public partial class Attack_Ranger_MovementSkill : BaseAttack
 {
 	[Signal] public delegate void Signal_ResolveClingStateEventHandler(bool clinged);
 	[Export] public float distanceFromPlayer { get; set; } = 2f; //La distancia del centro del jugador a la que spawnea el ataque.
 	[Export] public float stats_MaxDistance = 10;
-	public bool isClinged = false;
+	private bool isClinged = false;
+	public bool GetIsClinged() => isClinged;
 
 	/// <summary>
 	/// Realiza calculos para que el ataque spawnee adelante del jugador.
