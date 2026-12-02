@@ -87,6 +87,11 @@ public partial class Character_Melee : BasePlayerCharacter
 			GD.Print($"{Name} no puede usar Basic Attack mientras Skill Attack está activo.");
 			return;
 		}
+		if(currentAttackState == CurrentAttackState.NormalAttack)
+		{
+			GD.Print($"{Name} no puede usar Basic Attack mientras otro ataque está activo.");
+			return;
+		}
 		Attack_Melee_Basic attack = RegularAttackScene.Instantiate<Attack_Melee_Basic>();	
 		attack.Setup(owner, new List<BaseCharacter>(), direction, position, CurrentDamage);
 		
