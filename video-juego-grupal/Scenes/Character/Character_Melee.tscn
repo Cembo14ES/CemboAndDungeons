@@ -7,214 +7,171 @@
 [ext_resource type="PackedScene" uid="uid://cmsex2telr8lh" path="res://Scenes/DamageNumber.tscn" id="4_qq8o4"]
 [ext_resource type="Texture2D" uid="uid://bmrl1o2xv7bp3" path="res://Sprites/char.png" id="5_d3tn0"]
 [ext_resource type="Texture2D" uid="uid://ca70vbi2dt3b1" path="res://Sprites/test_pointerArrow.png" id="6_d5wtv"]
+[ext_resource type="Script" uid="uid://3qihfts55utx" path="res://Scripts/Characters/CharacterAnimator/Character_Melee_Animator.cs" id="8_mqwt1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2phx2"]
 radius = 1.1381836
 height = 3.65271
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1pfka"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nh2ea"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(64, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l31ur"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(128, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1qqg4"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(192, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ud1au"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(0, 64, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1x08j"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(64, 64, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_a6av1"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(128, 64, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_82ao4"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(192, 64, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d7oed"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(0, 256, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sl7na"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(64, 256, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sxro1"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(128, 256, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lm0n3"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(192, 256, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fhtgk"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(0, 192, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ys3kv"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(64, 192, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_k5vxm"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(128, 192, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lkwso"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(192, 192, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8uf6x"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(0, 128, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_poohs"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(64, 128, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iwo6y"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(128, 128, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hlhdw"]
-atlas = ExtResource("5_d3tn0")
-region = Rect2(192, 128, 64, 64)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_8erxc"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1pfka")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nh2ea")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_l31ur")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1qqg4")
-}],
-"loop": 1,
-"name": &"Idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ud1au")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1x08j")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a6av1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_82ao4")
-}],
-"loop": 1,
-"name": &"Walking_Down",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d7oed")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sl7na")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sxro1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lm0n3")
-}],
-"loop": 1,
-"name": &"Walking_Left",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fhtgk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ys3kv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_k5vxm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lkwso")
-}],
-"loop": 1,
-"name": &"Walking_Right",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8uf6x")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_poohs")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iwo6y")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hlhdw")
-}],
-"loop": 1,
-"name": &"Walking_Up",
-"speed": 5.0
-}]
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r1rw6"]
 radius = 0.6894531
 height = 2.9121094
 
-[node name="Charactr_Melee" type="CharacterBody3D" unique_id=1780338015 node_paths=PackedStringArray("camera", "pointerArrow", "damageTrigger", "damageTriggerShape", "characterAnimation") groups=["player"]]
+[sub_resource type="Animation" id="Animation_uxcnm"]
+resource_name = "Idle"
+length = 0.6
+loop_mode = 1
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_o26s5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_mqwt1"]
+resource_name = "Walking_Down"
+length = 0.8
+loop_mode = 1
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_6km0i"]
+resource_name = "Walking_Left"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19980001, 0.39960003, 0.59940004),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [16, 17, 18, 19]
+}
+
+[sub_resource type="Animation" id="Animation_rf81a"]
+resource_name = "Walking_Right"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19980001, 0.39960003, 0.59940004),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_5g3qv"]
+resource_name = "Walking_Up"
+length = 0.8
+loop_mode = 1
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.39999998, 0.59999996),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_o26s5"]
+_data = {
+&"Idle": SubResource("Animation_uxcnm"),
+&"RESET": SubResource("Animation_o26s5"),
+&"Walking_Down": SubResource("Animation_mqwt1"),
+&"Walking_Left": SubResource("Animation_6km0i"),
+&"Walking_Right": SubResource("Animation_rf81a"),
+&"Walking_Up": SubResource("Animation_5g3qv")
+}
+
+[node name="Charactr_Melee" type="CharacterBody3D" unique_id=1780338015 node_paths=PackedStringArray("camera", "pointerArrow", "damageTrigger", "damageTriggerShape") groups=["player"]]
 script = ExtResource("1_5cpga")
-camera = NodePath("")
-pointerArrow = NodePath("CharacterSprites/PointerArrow")
+camera = NodePath("Camera3D")
+pointerArrow = NodePath("PointerArrow")
 RegularAttackScene = ExtResource("2_gvlla")
 SkillAttackScene = ExtResource("3_gvlla")
 originalStats = ExtResource("4_dne1s")
 damageNumber = ExtResource("4_qq8o4")
 damageTrigger = NodePath("PlayerTriggerCollision")
 damageTriggerShape = NodePath("PlayerTriggerCollision/PlayerTriggerCollisionArea")
-characterAnimation = NodePath("CharacterSprites")
 
 [node name="PlayerCollision" type="CollisionShape3D" parent="." unique_id=1431325890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.034118652, 0)
 shape = SubResource("CapsuleShape3D_2phx2")
 
-[node name="CharacterSprites" type="AnimatedSprite3D" parent="." unique_id=1576201207]
-transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+[node name="CharacterSprite" type="Sprite3D" parent="." unique_id=1978747260]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 texture_filter = 2
-sprite_frames = SubResource("SpriteFrames_8erxc")
-animation = &"Idle"
-autoplay = "Idle"
-
-[node name="PointerArrow" type="Sprite3D" parent="CharacterSprites" unique_id=18741906]
-transform = Transform3D(0.16666667, 0, 0, 0, 0.16666666, 0, 0, 0, 0.16666666, 0, 0, 0)
-centered = false
-offset = Vector2(0, -50)
-texture = ExtResource("6_d5wtv")
+texture = ExtResource("5_d3tn0")
+hframes = 4
+vframes = 5
 
 [node name="PlayerTriggerCollision" type="Area3D" parent="." unique_id=1962387203]
 
 [node name="PlayerTriggerCollisionArea" type="CollisionShape3D" parent="PlayerTriggerCollision" unique_id=1301786104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.047851563, 0)
 shape = SubResource("CapsuleShape3D_r1rw6")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1405451168]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 10, 10)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=979031375]
+libraries/ = SubResource("AnimationLibrary_o26s5")
+autoplay = &"Idle"
+
+[node name="PointerArrow" type="Sprite3D" parent="." unique_id=18741906]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+centered = false
+offset = Vector2(0, -50)
+texture = ExtResource("6_d5wtv")
+
+[node name="Animator" type="Node3D" parent="." unique_id=1301068364 node_paths=PackedStringArray("character", "animation")]
+script = ExtResource("8_mqwt1")
+character = NodePath("..")
+animation = NodePath("../AnimationPlayer")
