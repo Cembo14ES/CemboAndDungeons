@@ -75,26 +75,11 @@ public partial class BaseCharacter : CharacterBody3D
         if (direction != Vector3.Zero)
         {
             characterFacingDirection = direction;
-            PlayAnimation(GetWalkAnimation(direction));
         }
-        else
-        {
-            characterAnimation.Play("Idle");
-        }
-
 
         Velocity = new Vector3(direction.X * speed, Velocity.Y, direction.Z * speed);
 
         MoveAndSlide();
-    }
-    protected void PlayAnimation(string animationName)
-    {
-        if (characterAnimation == null || characterAnimation.SpriteFrames == null) return;
-        // Evita reiniciar la animación en cada frame
-        if (characterAnimation.Animation != animationName)
-        {
-            characterAnimation.Play(animationName);
-        }
     }
     protected string GetWalkAnimation(Vector3 direction)
     {

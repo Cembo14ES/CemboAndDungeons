@@ -14,10 +14,10 @@ public partial class Attack_Melee_Basic : BaseAttack
     {
         base._Ready();
     }
-    private void onFinish()
+    public override void Die()
     {
         EmitSignal(SignalName.Signal_ReturnToNormalityBasic);
-        Die();
+        base.Die();
     }
     protected override void PlaceAttack(Vector3 attackDirection, Vector3 attackPosition)
     {
@@ -34,7 +34,7 @@ public partial class Attack_Melee_Basic : BaseAttack
         if (stats.AttackAlwaysActive)
             return;
 
-        InitializeTimer(attackTimer, stats.AttackNodeAliveTimeStat, true, onFinish);
+        InitializeTimer(attackTimer, stats.AttackNodeAliveTimeStat, true, Die);
         attackTimer.Start();
 
         InitializeTimer(hitboxTimer, stats.HitboxNodeAliveTimeStat, true, () => hitboxAreaShape.SetDeferred(CollisionShape3D.PropertyName.Disabled, true));
