@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://vfc675cx1vfw"]
+
+[ext_resource type="Script" uid="uid://tgjnaj6cmewb" path="res://Resource/Stats/CharacterStats.cs" id="1_obfh2"]
+
+[resource]
+script = ExtResource("1_obfh2")
+MaxHealth = 100.0
+Damage = 5.0
+Defense = 1.0
+MovementSpeedAcceleration = 0.4
+MovementSpeedDecceleration = 0.2
+RegularAttackCooldown = 2.0
+SkillAttackCooldown = 1.0
+MovementSkillCooldown = 1.0
+UltimateAttackCooldown = 1.0
+KnockbackResistance = 1.0
+InvulnerabilityTime = 0.15
+metadata/_custom_type_script = "uid://tgjnaj6cmewb"

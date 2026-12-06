@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://c4y5xxkg43oop"]
+
+[ext_resource type="Script" uid="uid://chqtebhfwufok" path="res://Scripts/Characters/Players/Melee/Character_Melee.cs" id="1_5cpga"]
+[ext_resource type="Resource" uid="uid://bmjgioxej8f4f" path="res://Resource/StatusEffects/Melee_Skill_MovementDebuff.tres" id="2_5g3qv"]
+[ext_resource type="PackedScene" uid="uid://b33jt3klgvkga" path="res://Scenes/Characters/Players/Melee/Attack_Melee_Regular.tscn" id="2_gvlla"]
+[ext_resource type="PackedScene" uid="uid://ftk2hji41s8r" path="res://Scenes/Characters/Players/Melee/Attack_Melee_Skill.tscn" id="3_gvlla"]
+[ext_resource type="PackedScene" uid="uid://cmsex2telr8lh" path="res://Scenes/Misc/DamageNumber.tscn" id="4_qq8o4"]
+[ext_resource type="Texture2D" uid="uid://bmrl1o2xv7bp3" path="res://Sprites/char.png" id="5_d3tn0"]
+[ext_resource type="Resource" uid="uid://mmautleca1ra" path="res://Resource/Stats/Players/Melee/Stats_Character_Melee.tres" id="6_5g3qv"]
+[ext_resource type="Texture2D" uid="uid://ca70vbi2dt3b1" path="res://Sprites/test_pointerArrow.png" id="6_d5wtv"]
+[ext_resource type="Script" uid="uid://3qihfts55utx" path="res://Scripts/Characters/Players/Melee/Character_Melee_Animator.cs" id="8_mqwt1"]
+[ext_resource type="Script" uid="uid://b1jkd5mo72brl" path="res://Scripts/Characters/Players/Melee/Debug_MeleeUI.cs" id="11_5g3qv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2phx2"]
+radius = 1.1381836
+height = 3.65271
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r1rw6"]
+radius = 0.6894531
+height = 2.9121094
+
+[sub_resource type="Animation" id="Animation_uxcnm"]
+resource_name = "Idle"
+length = 0.6
+loop_mode = 1
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_o26s5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_mqwt1"]
+resource_name = "Walking_Down"
+length = 0.8
+loop_mode = 1
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_6km0i"]
+resource_name = "Walking_Left"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19980001, 0.39960003, 0.59940004),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [16, 17, 18, 19]
+}
+
+[sub_resource type="Animation" id="Animation_rf81a"]
+resource_name = "Walking_Right"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19980001, 0.39960003, 0.59940004),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_5g3qv"]
+resource_name = "Walking_Up"
+length = 0.8
+loop_mode = 1
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.39999998, 0.59999996),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_o26s5"]
+_data = {
+&"Idle": SubResource("Animation_uxcnm"),
+&"RESET": SubResource("Animation_o26s5"),
+&"Walking_Down": SubResource("Animation_mqwt1"),
+&"Walking_Left": SubResource("Animation_6km0i"),
+&"Walking_Right": SubResource("Animation_rf81a"),
+&"Walking_Up": SubResource("Animation_5g3qv")
+}
+
+[node name="Melee" type="CharacterBody3D" unique_id=1780338015 node_paths=PackedStringArray("pointerArrow", "damageTriggerArea3D", "damageTriggerShape3D") groups=["player"]]
+script = ExtResource("1_5cpga")
+main_AttackScene1 = ExtResource("2_gvlla")
+skill_AttackScene = ExtResource("3_gvlla")
+skill_MovementDebuff = ExtResource("2_5g3qv")
+pointerArrow = NodePath("PointerArrow")
+OriginalStats = ExtResource("6_5g3qv")
+damageNumber = ExtResource("4_qq8o4")
+damageTriggerArea3D = NodePath("PlayerTriggerCollision")
+damageTriggerShape3D = NodePath("PlayerTriggerCollision/PlayerTriggerCollisionArea")
+
+[node name="PlayerCollision" type="CollisionShape3D" parent="." unique_id=1431325890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.034118652, 0)
+shape = SubResource("CapsuleShape3D_2phx2")
+
+[node name="CharacterSprite" type="Sprite3D" parent="." unique_id=1978747260]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+texture_filter = 2
+texture = ExtResource("5_d3tn0")
+hframes = 4
+vframes = 5
+
+[node name="PlayerTriggerCollision" type="Area3D" parent="." unique_id=1962387203]
+
+[node name="PlayerTriggerCollisionArea" type="CollisionShape3D" parent="PlayerTriggerCollision" unique_id=1301786104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.047851563, 0)
+shape = SubResource("CapsuleShape3D_r1rw6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=979031375]
+libraries/ = SubResource("AnimationLibrary_o26s5")
+autoplay = &"Idle"
+
+[node name="PointerArrow" type="Sprite3D" parent="." unique_id=18741906]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+centered = false
+offset = Vector2(0, -50)
+texture = ExtResource("6_d5wtv")
+
+[node name="Animator" type="Node3D" parent="." unique_id=1301068364 node_paths=PackedStringArray("character", "animation")]
+script = ExtResource("8_mqwt1")
+character = NodePath("..")
+animation = NodePath("../AnimationPlayer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=275959171 node_paths=PackedStringArray("character", "currentAttackStateLabel", "mainAttackStep", "cooldowns")]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("11_5g3qv")
+character = NodePath("..")
+currentAttackStateLabel = NodePath("LabelState")
+mainAttackStep = NodePath("LabelMainAttackStep")
+cooldowns = NodePath("LabelCooldowns")
+
+[node name="LabelState" type="Label" parent="VBoxContainer" unique_id=443720614]
+layout_mode = 2
+
+[node name="LabelMainAttackStep" type="Label" parent="VBoxContainer" unique_id=2074479490]
+layout_mode = 2
+
+[node name="LabelCooldowns" type="Label" parent="VBoxContainer" unique_id=729057465]
+layout_mode = 2

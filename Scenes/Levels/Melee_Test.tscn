@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cm2githhsteij"]
+
+[ext_resource type="PackedScene" uid="uid://c4y5xxkg43oop" path="res://Scenes/Characters/Players/Melee/Character_Melee.tscn" id="1_rd1jr"]
+[ext_resource type="PackedScene" uid="uid://b8qlc8oci1tbn" path="res://Scenes/Characters/Enemies/TestSlime/Character_EnemySlime.tscn" id="2_bt4s4"]
+[ext_resource type="Script" uid="uid://4fw5v3wkatok" path="res://Scripts/Misc/CameraController.cs" id="2_hmiuo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_njnsn"]
+size = Vector3(1, 18.628845, 12.540161)
+
+[sub_resource type="BoxMesh" id="BoxMesh_njnsn"]
+size = Vector3(1, 18.629, 12.54)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r6a4o"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r6a4o"]
+size = Vector3(30, 1, 30)
+
+[node name="Node3D" type="Node3D" unique_id=1259226138]
+
+[node name="Melee" parent="." unique_id=1780338015 node_paths=PackedStringArray("camera") instance=ExtResource("1_rd1jr")]
+main_ComboResetTime = 1.0
+camera = NodePath("../Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1865372788 node_paths=PackedStringArray("character")]
+transform = Transform3D(-0.99950445, -9.3086105e-10, 0.031478774, 0.016490374, 0.8518063, 0.52359736, -0.026813818, 0.52385694, -0.85138416, -4.8592334, 25.679764, -40.374622)
+fov = 15.0
+script = ExtResource("2_hmiuo")
+character = NodePath("../Melee")
+horizontalDistance = 55.0
+verticalDistance = 45.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1397017984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.666132, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=864778121]
+shape = SubResource("BoxShape3D_njnsn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=489344782]
+mesh = SubResource("BoxMesh_njnsn")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1237240058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1843872, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=2142253897]
+shape = SubResource("BoxShape3D_r6a4o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=621068606]
+mesh = SubResource("BoxMesh_r6a4o")
+
+[node name="Slime" parent="." unique_id=1405340408 node_paths=PackedStringArray("Target") instance=ExtResource("2_bt4s4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+Target = NodePath("../Melee")
+
+[node name="Slime2" parent="." unique_id=318896368 node_paths=PackedStringArray("Target") instance=ExtResource("2_bt4s4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.494255, 0, -10.066988)
+Target = NodePath("../Melee")
+
+[node name="Slime3" parent="." unique_id=1156534337 node_paths=PackedStringArray("Target") instance=ExtResource("2_bt4s4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6082487, 0, 6.8004837)
+Target = NodePath("../Melee")
+
+[node name="Slime4" parent="." unique_id=1311771661 node_paths=PackedStringArray("Target") instance=ExtResource("2_bt4s4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7000341, 0, 8.112995)
+Target = NodePath("../Melee")
+
+[node name="Slime5" parent="." unique_id=1821152794 node_paths=PackedStringArray("Target") instance=ExtResource("2_bt4s4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.686187, 0, -7.4767857)
+Target = NodePath("../Melee")
+
+[node name="Slime6" parent="." unique_id=1690024800 node_paths=PackedStringArray("Target") instance=ExtResource("2_bt4s4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.686187, 0, -7.4767857)
+Target = NodePath("../Melee")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=647186723]
+transform = Transform3D(-0.19459102, 0.9111873, -0.36314186, 0.5616536, 0.40702397, 0.7203309, 0.8041638, -0.06379011, -0.5909749, 0, 34.388134, 0)
+shadow_enabled = true

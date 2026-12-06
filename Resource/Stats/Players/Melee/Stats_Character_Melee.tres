@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://mmautleca1ra"]
+
+[ext_resource type="Script" uid="uid://tgjnaj6cmewb" path="res://Resource/Stats/CharacterStats.cs" id="1_biahc"]
+
+[resource]
+script = ExtResource("1_biahc")
+MaxHealth = 30.0
+Damage = 5.0
+Defense = 1.0
+MovementSpeed = 12.0
+MovementSpeedAcceleration = 0.5
+MovementSpeedDecceleration = 0.5
+RegularAttackCooldown = 0.2
+SkillAttackCooldown = 1.0
+MovementSkillCooldown = 1.0
+UltimateAttackCooldown = 10.0
+KnockbackResistance = 1.0
+InvulnerabilityTime = 1.0
+metadata/_custom_type_script = "uid://tgjnaj6cmewb"

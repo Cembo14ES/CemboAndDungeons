@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatChangeResource" format=3 uid="uid://6dam8p8v28e"]
+
+[ext_resource type="Script" uid="uid://deloj8q784u45" path="res://Resource/StatusEffects/StatusEffect.cs" id="1_n2joj"]
+
+[resource]
+script = ExtResource("1_n2joj")
+statToChange = 1
+statToChangeOperationValue = 2.0
+effectTime = 10.0
+metadata/_custom_type_script = "uid://deloj8q784u45"

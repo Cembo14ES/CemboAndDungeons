@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ftk2hji41s8r"]
+
+[ext_resource type="Script" uid="uid://dapu7j4ruamjw" path="res://Scripts/Characters/Players/Melee/Attack_Melee_Skill.cs" id="1_vwxqg"]
+[ext_resource type="Resource" uid="uid://38lao0uofqp1" path="res://Resource/Stats/Players/Melee/Stats_Attack_Melee_Skill.tres" id="2_71rfe"]
+[ext_resource type="Texture2D" uid="uid://dgjcrk0gy3yg4" path="res://Sprites/Pistola.png" id="3_p1bk4"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_njnsn"]
+points = PackedVector3Array(0.2, -0.2, 0, -0.2, -0.2, 0, -0.2, 0.2, 0, 0.2, 0.2, 0, -2, -0.2, 4, -2, 0.2, 4, 0.2, -0.2, 4, 0.2, 0.2, 4)
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=568146570 node_paths=PackedStringArray("attackHitboxArea3D", "attackHitboxShape3D")]
+script = ExtResource("1_vwxqg")
+turns = 8.0
+distanceFromPlayer = 0.0
+originalStats = ExtResource("2_71rfe")
+attackHitboxArea3D = NodePath("PlayerAttackHitbox")
+attackHitboxShape3D = NodePath("PlayerAttackHitbox/AttackHitbox")
+
+[node name="PlayerAttackHitbox" type="Area3D" parent="." unique_id=1401100611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.0404494)
+
+[node name="AttackHitbox" type="CollisionShape3D" parent="PlayerAttackHitbox" unique_id=282005542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7032075e-08, 2.0517113)
+shape = SubResource("ConvexPolygonShape3D_njnsn")
+
+[node name="ExampleForDebugging" type="Sprite3D" parent="." unique_id=1531094613]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0.9602554)
+pixel_size = 0.005
+texture = ExtResource("3_p1bk4")

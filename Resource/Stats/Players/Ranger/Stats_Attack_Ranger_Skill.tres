@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttackStats" format=3 uid="uid://bkldfk5b875ws"]
+
+[ext_resource type="Script" uid="uid://dlxcwswxx3qe0" path="res://Resource/Stats/AttackStats.cs" id="1_rp53u"]
+
+[resource]
+script = ExtResource("1_rp53u")
+AttackMultiplier = 2.0
+AttackAliveTime = 3.0
+ProjectileSpeed = 70.0
+metadata/_custom_type_script = "uid://dlxcwswxx3qe0"

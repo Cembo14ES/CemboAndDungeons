@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://cpm7r1624uqqp"]
+
+[ext_resource type="Script" uid="uid://tgjnaj6cmewb" path="res://Resource/Stats/CharacterStats.cs" id="1_tehpq"]
+
+[resource]
+script = ExtResource("1_tehpq")
+MaxHealth = 20.0
+Damage = 2.0
+Defense = 3.0
+MovementSpeed = 15.0
+MovementSpeedAcceleration = 0.3
+MovementSpeedDecceleration = 0.3
+RegularAttackCooldown = 0.3
+SkillAttackCooldown = 0.3
+MovementSkillCooldown = 3.0
+UltimateAttackCooldown = 15.0
+KnockbackResistance = 1.0
+InvulnerabilityTime = 0.6
+metadata/_custom_type_script = "uid://tgjnaj6cmewb"

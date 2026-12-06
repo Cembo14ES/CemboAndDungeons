@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://bhx4pfnsu48w0"]
+
+[ext_resource type="PackedScene" uid="uid://c043gbum8r3gl" path="res://Scenes/Characters/Players/Ranger/Character_Ranger.tscn" id="1_rj4m8"]
+[ext_resource type="PackedScene" uid="uid://b8qlc8oci1tbn" path="res://Scenes/Characters/Enemies/TestSlime/Character_EnemySlime.tscn" id="2_qrr80"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_njnsn"]
+size = Vector3(50.123596, 1, 38.105225)
+
+[sub_resource type="BoxMesh" id="BoxMesh_njnsn"]
+size = Vector3(50.124, 1, 38.105)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r6a4o"]
+size = Vector3(50.124, 1, 38.105)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r6a4o"]
+size = Vector3(31.00058, 1, 5.0426636)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0my43"]
+size = Vector3(31.001, 1, 5.043)
+
+[node name="RangerTest" type="Node3D" unique_id=32337258]
+
+[node name="CharacterRanger" parent="." unique_id=133916822 node_paths=PackedStringArray("camera") instance=ExtResource("1_rj4m8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.457115, 11.742333, -11.11735)
+spacebarInput = 30.0
+camera = NodePath("../Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=650662303]
+transform = Transform3D(-1, 0, -8.742278e-08, -3.6065778e-08, 0.9109375, 0.41254443, 7.9636685e-08, 0.41254443, -0.9109375, 7.226986, 25.301857, -55.581577)
+current = true
+fov = 22.3
+
+[node name="CharacterEnemy1" parent="." unique_id=2135156914 node_paths=PackedStringArray("Target") instance=ExtResource("2_qrr80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.4259014)
+Target = NodePath("../CharacterRanger")
+gravityStrength = 9.8
+
+[node name="CharacterEnemy2" parent="." unique_id=1362035956 node_paths=PackedStringArray("Target") instance=ExtResource("2_qrr80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.0260696)
+Target = NodePath("../CharacterRanger")
+gravityStrength = 9.8
+
+[node name="CharacterEnemy3" parent="." unique_id=1163206214 node_paths=PackedStringArray("Target") instance=ExtResource("2_qrr80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.573682, 0, -0.4595871)
+Target = NodePath("../CharacterRanger")
+gravityStrength = 9.8
+
+[node name="CharacterEnemy4" parent="." unique_id=1856022714 node_paths=PackedStringArray("Target") instance=ExtResource("2_qrr80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.245002, 0, 5.0260696)
+Target = NodePath("../CharacterRanger")
+gravityStrength = 9.8
+
+[node name="CharacterEnemy5" parent="." unique_id=1405340408 node_paths=PackedStringArray("Target") instance=ExtResource("2_qrr80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4315224, 0, 2.8627477)
+Target = NodePath("../CharacterRanger")
+gravityStrength = 9.8
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1628991893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.76059, -1.6316862, -3.4840088)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1460846026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.969462, 0)
+shape = SubResource("BoxShape3D_njnsn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1205357342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.969, 0)
+mesh = SubResource("BoxMesh_njnsn")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=165630559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.76059, 4.794547, -3.4840088)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1613735789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.78484, 0, 0)
+mesh = SubResource("BoxMesh_r6a4o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=223564881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.78484, 0, 0)
+shape = SubResource("BoxShape3D_njnsn")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=1792974714]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=638411009]
+transform = Transform3D(0.807766, -0.58950317, 0, 0.58950317, 0.807766, 0, 0, 0, 1, 19.044767, 1.3101199, -4.443056)
+shape = SubResource("BoxShape3D_r6a4o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D3" unique_id=450506990]
+transform = Transform3D(0.8079899, -0.5891963, 0, 0.5891963, 0.8079899, 0, 0, 0, 1, 19.045, 1.31, -4.443)
+mesh = SubResource("BoxMesh_0my43")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=9326350]
+transform = Transform3D(0.89348334, 0.40494582, -0.19418186, 0.2644492, -0.12493034, 0.9562736, 0.36297983, -0.90576565, -0.21871078, 0, 18.086327, 0)
+shadow_enabled = true
