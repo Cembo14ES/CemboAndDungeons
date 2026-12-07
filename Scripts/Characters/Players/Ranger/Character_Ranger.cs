@@ -10,6 +10,11 @@ public partial class Character_Ranger : BasePlayerCharacter
 	[Export] public float main_MaxChargeDamageMultiplier = 2; /// El bonificador de dano de la carga del ataque.
 	[Export] public float main_MaximunChargeForNoCharge = 15; /// Si el porcentaje de carga es menor a este valor, se realizara un ataque con carga minima.
 	[Export] public float main_MinimunChargeForMaxCharge = 10; /// Si el porcentaje de carga es mayor a este porcentaje, se realizara un ataque con carga maxima.
+
+	private BaseCharacter main_currentTarget;
+	[Export] public Area3D main_VerticalDetectionArea3D; /// Un area que detecta al enemigo que se esta apuntando para dirigir la flecha verticalmente.
+	[Export] public CollisionShape3D main_VerticalDetectionShape3D; /// Shape3D para main_VerticalDetectionArea3D.
+
 	public Timer main_ChargeTimer = new Timer(); /// Timer para la carga del ataque principal.
 	private float main_ChargeDamageAmount; /// La carga actual de el ataque principal.
 
@@ -40,6 +45,8 @@ public partial class Character_Ranger : BasePlayerCharacter
 	{
 		base._Ready();
 
+		Input.MouseMode = Input.MouseModeEnum.Hidden;
+
 		SphereShape3D shape = (SphereShape3D)skill_RangeAreaShape3D.Shape;
 		shape.Radius = skill_AreaRadious;
 
@@ -50,6 +57,8 @@ public partial class Character_Ranger : BasePlayerCharacter
 
 	public override void _PhysicsProcess(double delta)
 	{
+		SetPointerArrow();
+
 		Movement(GetMovementDirection(), stats.MovementSpeed, gravityStrength, delta);
 
 		if (currentAttackState == CurrentAttackState.None && main_CooldownEmpty && Input.IsActionJustPressed(InputActions.character_RegularAttack))
@@ -93,8 +102,7 @@ public partial class Character_Ranger : BasePlayerCharacter
 			Velocity = new Vector3(Velocity.X, skill_JumpForce, Velocity.Z);
 		}
 
-		float arrowAngle = Mathf.Atan2(CalculateMouseAimDirection().X, CalculateMouseAimDirection().Z) - Mathf.DegToRad(90);
-		pointerArrow.Rotation = new Vector3(0, arrowAngle, 0);
+
 	}
 
 	protected override Vector3 GetMovementDirection()
@@ -189,9 +197,42 @@ public partial class Character_Ranger : BasePlayerCharacter
 			GD.Print($"{Name} [Main Attack]: La carga del ataque es del {chargePercent}%, por lo que le daño base sera {main_ChargeDamageAmount}");
 		}
 
+		List<BaseCharacter> targets = new List<BaseCharacter>();
+
+		foreach (Area3D area in main_VerticalDetectionArea3D.GetOverlappingAreas())
+		{
+			if (area.GetParent() is BaseCharacter target && target != this && target.damageTriggerArea3D == area)
+			{
+				targets.Add(target);
+			}
+		}
+
+		BaseCharacter finalTargetEnemy = null;
+
+		foreach (BaseCharacter target in targets)
+		{
+			if (finalTargetEnemy == null)
+			{
+				finalTargetEnemy = target;
+			}
+			else if (GlobalPosition.DistanceTo(target.GlobalPosition) < GlobalPosition.DistanceTo(finalTargetEnemy.GlobalPosition))
+			{
+				finalTargetEnemy = target;
+			}
+		}
+		Vector3 targetDirection = CalculateMouseAimDirection();
+		if (finalTargetEnemy != null)
+		{
+			targetDirection = finalTargetEnemy.GlobalPosition - GlobalPosition;
+			targetDirection = targetDirection.Normalized();
+
+
+		}
+
+
 		// Inicializa la escena del ataque.
 		Attack_Ranger_Main attack = main_Scene.Instantiate<Attack_Ranger_Main>();
-		attack.Setup(this, new List<BaseCharacter>(), CalculateMouseAimDirection(), Position, main_ChargeDamageAmount);
+		attack.Setup(this, new List<BaseCharacter>(), targetDirection, Position, main_ChargeDamageAmount);
 		AddChild(attack);
 
 		// Actualiza estados de Timer.
@@ -200,6 +241,75 @@ public partial class Character_Ranger : BasePlayerCharacter
 		main_ChargeTimer.Stop();
 
 		currentAttackState = CurrentAttackState.None; // Actualiza el estado del personaje.
+	}
+
+	private void SetPointerArrow()
+	{
+		List<BaseCharacter> targets = new List<BaseCharacter>();
+
+		foreach (Area3D area in main_VerticalDetectionArea3D.GetOverlappingAreas())
+		{
+			if (area.GetParent() is BaseCharacter target && target != this && target.damageTriggerArea3D == area)
+			{
+				targets.Add(target);
+			}
+		}
+
+		if (targets.Count != 0)
+		{
+			BaseCharacter finalTargetEnemy = null;
+
+			foreach (BaseCharacter target in targets)
+			{
+				if (finalTargetEnemy == null)
+				{
+					finalTargetEnemy = target;
+				}
+				else if (GlobalPosition.DistanceTo(target.GlobalPosition) < GlobalPosition.DistanceTo(finalTargetEnemy.GlobalPosition))
+				{
+					finalTargetEnemy = target;
+				}
+			}
+
+			main_currentTarget = finalTargetEnemy;
+		}
+		else
+		{
+			main_currentTarget = null;
+		}
+
+		if (main_currentTarget == null)
+		{
+			float arrowAngle = Mathf.Atan2(CalculateMouseAimDirection().X, CalculateMouseAimDirection().Z) - Mathf.DegToRad(90);
+			Pointer.Rotation = new Vector3(Pointer.Rotation.X, arrowAngle, Pointer.Rotation.Z);
+			pointerArrowSprite.Rotation = new Vector3(Mathf.DegToRad(90), Mathf.DegToRad(90), Mathf.DegToRad(90));
+		}
+		else
+		{
+			float arrowAngle = Mathf.Atan2(CalculateMouseAimDirection().X, CalculateMouseAimDirection().Z) - Mathf.DegToRad(90);
+			Pointer.Rotation = new Vector3(Pointer.Rotation.X, arrowAngle, Pointer.Rotation.Z);
+
+			Vector3 direction = GlobalPosition.DirectionTo(main_currentTarget.GlobalPosition);
+
+			float yeehaw = -Mathf.Atan2(direction.X, -direction.Z) ; // Pasa el angulo horizontal de los ejes X y Z a un solo eje Y, para guiñarlo sobre si mismo.
+
+			pointerArrowSprite.GlobalRotation = new Vector3(direction.Y - Mathf.DegToRad(90), yeehaw, Mathf.DegToRad(90));
+
+			//if (yeehaw >= 0)
+			//{
+			//	pointerArrowSprite.GlobalRotation = new Vector3(direction.Y, yeehaw, 0);
+			//}
+			//else
+			//{
+			//	pointerArrowSprite.GlobalRotation = new Vector3(direction.Y, -yeehaw, 0);
+			//}
+
+
+
+
+
+		}
+
 	}
 
 	private void SkillAttack()

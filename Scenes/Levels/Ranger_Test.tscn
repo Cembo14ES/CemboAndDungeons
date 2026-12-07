@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bhx4pfnsu48w0"]
 
 [ext_resource type="PackedScene" uid="uid://c043gbum8r3gl" path="res://Scenes/Characters/Players/Ranger/Character_Ranger.tscn" id="1_rj4m8"]
+[ext_resource type="Script" uid="uid://4fw5v3wkatok" path="res://Scripts/Misc/CameraController.cs" id="2_myjg4"]
 [ext_resource type="PackedScene" uid="uid://b8qlc8oci1tbn" path="res://Scenes/Characters/Enemies/TestSlime/Character_EnemySlime.tscn" id="2_qrr80"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_njnsn"]
@@ -22,13 +23,16 @@ size = Vector3(31.001, 1, 5.043)
 
 [node name="CharacterRanger" parent="." unique_id=133916822 node_paths=PackedStringArray("camera") instance=ExtResource("1_rj4m8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.457115, 11.742333, -11.11735)
-spacebarInput = 30.0
 camera = NodePath("../Camera3D")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=650662303]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=650662303 node_paths=PackedStringArray("character")]
 transform = Transform3D(-1, 0, -8.742278e-08, -3.6065778e-08, 0.9109375, 0.41254443, 7.9636685e-08, 0.41254443, -0.9109375, 7.226986, 25.301857, -55.581577)
 current = true
-fov = 22.3
+fov = 20.0
+script = ExtResource("2_myjg4")
+character = NodePath("../CharacterRanger")
+horizontalDistance = 60.0
+verticalDistance = 80.0
 
 [node name="CharacterEnemy1" parent="." unique_id=2135156914 node_paths=PackedStringArray("Target") instance=ExtResource("2_qrr80")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.4259014)

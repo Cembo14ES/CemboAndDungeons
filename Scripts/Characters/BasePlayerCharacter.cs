@@ -8,7 +8,8 @@ public partial class BasePlayerCharacter : BaseCharacter
 {
 	[ExportGroup("Misc")]
 	[Export] public Camera3D camera;
-	[Export] public Sprite3D pointerArrow;
+	[Export] public Node3D Pointer;
+	[Export] public Sprite3D pointerArrowSprite;
 	protected enum CurrentAttackState { None = 0, NormalAttack = 1, SkillAttack = 2, movementSkill = 3, UltimateAttack = 4 } //Enum para manejo de estados del personaje. Los hijos pueden anadir mas estados.
 
 	public bool main_CooldownEmpty { get; protected set; } = true; // Booleano que determina si el personaje puede atacar.
@@ -52,7 +53,7 @@ public partial class BasePlayerCharacter : BaseCharacter
 
 		if (camera == null)
 			GD.PushWarning($"{Name}: No tiene Camera3D asignado.");
-		if (pointerArrow == null)
+		if (pointerArrowSprite == null)
 			GD.PushWarning($"{Name}: No tiene PointerArrow asignado.");
 	}
 

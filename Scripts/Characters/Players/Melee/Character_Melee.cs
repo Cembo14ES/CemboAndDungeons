@@ -40,7 +40,7 @@ public partial class Character_Melee : BasePlayerCharacter
 		base._PhysicsProcess(delta);
 
 		Vector3 mouseAim = CalculateMouseAimDirection();
-		pointerArrow.Rotation = new Vector3(0, Mathf.Atan2(mouseAim.X, mouseAim.Z) - Mathf.DegToRad(90), 0);
+		pointerArrowSprite.Rotation = new Vector3(0, Mathf.Atan2(mouseAim.X, mouseAim.Z) - Mathf.DegToRad(90), 0);
 
 		if (currentAttackState == CurrentAttackState.None && main_CooldownEmpty && Input.IsActionJustPressed(InputActions.character_RegularAttack))
 		{
