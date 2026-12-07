@@ -78,7 +78,7 @@ fov = 20.0
 script = ExtResource("1_2blu7")
 character = NodePath("../CharacterRanger")
 horizontalDistance = 55.0
-verticalDistance = 65.0
+verticalDistance = 55.0
 
 [node name="CharacterRanger" parent="." unique_id=133916822 node_paths=PackedStringArray("camera") instance=ExtResource("2_angml")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.06282, 13.81444, -14.808257)
@@ -376,7 +376,7 @@ transform = Transform3D(1, 0, -2.1316282e-13, 0, 1, -2.7380099e-15, 0, -2.738036
 mesh = SubResource("BoxMesh_vgeyr")
 
 [node name="Pilar1" type="StaticBody3D" parent="TestRoom" unique_id=795859606]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.0773754, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2223816, -4.9941387, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TestRoom/Pilar1" unique_id=1638830058]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.6250668, 0)

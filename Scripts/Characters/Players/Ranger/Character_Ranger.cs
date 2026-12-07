@@ -197,38 +197,13 @@ public partial class Character_Ranger : BasePlayerCharacter
 			GD.Print($"{Name} [Main Attack]: La carga del ataque es del {chargePercent}%, por lo que le daño base sera {main_ChargeDamageAmount}");
 		}
 
-		List<BaseCharacter> targets = new List<BaseCharacter>();
-
-		foreach (Area3D area in main_VerticalDetectionArea3D.GetOverlappingAreas())
-		{
-			if (area.GetParent() is BaseCharacter target && target != this && target.damageTriggerArea3D == area)
-			{
-				targets.Add(target);
-			}
-		}
-
-		BaseCharacter finalTargetEnemy = null;
-
-		foreach (BaseCharacter target in targets)
-		{
-			if (finalTargetEnemy == null)
-			{
-				finalTargetEnemy = target;
-			}
-			else if (GlobalPosition.DistanceTo(target.GlobalPosition) < GlobalPosition.DistanceTo(finalTargetEnemy.GlobalPosition))
-			{
-				finalTargetEnemy = target;
-			}
-		}
+		
 		Vector3 targetDirection = CalculateMouseAimDirection();
-		if (finalTargetEnemy != null)
+		if (main_currentTarget != null)
 		{
-			targetDirection = finalTargetEnemy.GlobalPosition - GlobalPosition;
+			targetDirection = main_currentTarget.GlobalPosition - GlobalPosition;
 			targetDirection = targetDirection.Normalized();
-
-
 		}
-
 
 		// Inicializa la escena del ataque.
 		Attack_Ranger_Main attack = main_Scene.Instantiate<Attack_Ranger_Main>();
