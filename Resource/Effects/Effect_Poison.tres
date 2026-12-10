@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Effect_Poison" format=3 uid="uid://djnwfeem6e5cw"]
+
+[ext_resource type="Script" uid="uid://drttc0hs6w1tv" path="res://Resource/Effects/Effect_Poison.cs" id="1_0oslc"]
+
+[resource]
+script = ExtResource("1_0oslc")
+effectDuration = 5.0
+metadata/_custom_type_script = "uid://drttc0hs6w1tv"

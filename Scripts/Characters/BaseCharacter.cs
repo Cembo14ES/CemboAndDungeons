@@ -33,7 +33,9 @@ public partial class BaseCharacter : CharacterBody3D
     public Vector3 lastMovingDirection { get; private set; } = Vector3.Zero; /// Direccion de input en la que se movio el personaje la ultima vez que se movio.
     public bool canBeDamaged = true; /// Determina si el personaje se encuentra en un estado en el que puede ser danado.
     protected Timer invulnerabilityTimer = new Timer(); /// Timer de duracion de la invulnerabilidad del personaje.
+
     private List<StatusEffect> activeStatusEffects = new List<StatusEffect>(); /// Una lista que contiene todos los cambios de estadisticas activos del personaje actualmente.
+    private List<BaseEffect> activeEffects = new List<BaseEffect>(); /// Una lista que contiene todos los efectos activos del personaje.
 
     /// <summary>
     /// Inicializa y comprueba varios aspectos del personaje.
@@ -55,11 +57,17 @@ public partial class BaseCharacter : CharacterBody3D
         SetupTimers();
     }
 
-    /// <summary>
-    /// Maneja el movimiento y colisiones.
-    /// </summary>
-    public override void _PhysicsProcess(double delta)
+    public override void _Process(double delta)
     {
+        foreach(BaseEffect effect in activeEffects)
+        {
+            effect.RunEffect();
+        }
+    }
+
+    
+    public override void _PhysicsProcess(double delta)
+    { 
         Movement(GetMovementDirection(), stats.MovementSpeed, gravityStrength, delta);
 
         for (int i = 0; i < GetSlideCollisionCount(); i++)
@@ -121,11 +129,17 @@ public partial class BaseCharacter : CharacterBody3D
     /// </summary>
     /// <param name="incomingDamage">El valor de dano del ataque recivido.</param>
     /// <param name="incomingAttackDirection">La direccion de donde ha venido el ataque.</param>
-    public virtual void TakeDamage(float incomingDamage, Vector3 incomingAttackDirection)
+    /// <param name="defensePiercePercent">El % de la defensa que se ignorara en el calculo de dano. Si es 0, se usara toda la defensa, si es 50, se usara la mitad de la defensa, y si es 100, se ignorara la defensa completamente.</param>
+    public virtual void TakeDamage(float incomingDamage, Vector3 incomingAttackDirection, float defensePiercePercent)
     {
         if (!canBeDamaged || currentHealth <= 0) return; //Si esta en un estado de invulnerabilidad se ignora el metodo. 
 
-        float recievedDamage = Mathf.Max(0f, incomingDamage - stats.Defense); //El calculo de dano;
+        float finalDefenseValue = stats.Defense - (stats.Defense * (defensePiercePercent / 100));
+        GD.Print("Defense ignore: " + finalDefenseValue);
+
+        float recievedDamage = Mathf.Max(0f, incomingDamage - finalDefenseValue); //El calculo de dano;
+
+        
         currentHealth -= recievedDamage;
         GD.Print($"[{Name} Dañado]: Recibe {recievedDamage} puntos de daño. Vida: {currentHealth}/{stats.MaxHealth}");
 
@@ -209,11 +223,26 @@ public partial class BaseCharacter : CharacterBody3D
             AddChild(timer);
     }
 
+    public void AddEffect(BaseEffect effect)
+    {
+        GD.Print($"[{Name}]: Se ha aplicado un efecto.");
+        effect.AssignCharacter(this);
+        effect.Setup();
+
+        activeEffects.Add(effect);
+    }
+
+    public void RemoveEffect(BaseEffect effect)
+    {
+        GD.Print($"[{Name}]: Se ha eliminado un efecto.");
+        activeEffects.Remove(effect);
+    }
+
     /// <summary>
     /// Anade un cambio de estadisticas al personaje.
     /// </summary>
     /// <param name="resource">El resource que incluye las estadisticas cambiadas.</param>
-    protected void AddStatChange(StatusEffect resource)
+    protected void AddStatusEffect(StatusEffect resource)
     {
         GD.Print($"[{Name}]: Se ha aplicado un cambio de estadisticas. {resource.statToChange} recive una {resource.operationToCalculate.ToString()} de {resource.statToChangeOperationValue}");
 
@@ -224,7 +253,7 @@ public partial class BaseCharacter : CharacterBody3D
             Timer statEffectTimer = new Timer();
             SetupTimer(statEffectTimer, resource.effectTime, true, true, () =>
             {
-                RemoveStatEffect(resource);
+                RemoveStatusEffect(resource);
                 statEffectTimer.QueueFree();
             });
             EmitSignal(SignalName.Signal_StatChangeAplied, resource, statEffectTimer);
@@ -234,24 +263,24 @@ public partial class BaseCharacter : CharacterBody3D
             EmitSignal(SignalName.Signal_StatChangeAplied, resource);
         }
 
-        ApplyStatEffects();
+        ApplyStatusEffects();
     }
 
     /// <summary>
     /// Elimina un cambio de estadisticas del personaje. Este metodo se llama automaticamente cuando el Timer del cambio de estadisticas llega a 0, pero se puede llamar manualmente si hace falta.
     /// </summary>
     /// <param name="resource">El resouce que se quiere eliminar.</param>
-    protected void RemoveStatEffect(StatusEffect resource)
+    protected void RemoveStatusEffect(StatusEffect resource)
     {
         GD.Print($"[{Name}]: Se ha eliminado un cambio de estadisticas: {resource.ToString()}");
         activeStatusEffects.Remove(resource);
-        ApplyStatEffects();
+        ApplyStatusEffects();
     }
 
     /// <summary>
     /// Aplica todos los cambios de estadisticas en activeStatChanges a las estadisticas del personaje.
     /// </summary>
-    protected void ApplyStatEffects()
+    protected void ApplyStatusEffects()
     {
         Dictionary<StatusEffect.StatsEnum, float> aditionStatsToChange = new Dictionary<StatusEffect.StatsEnum, float>(); //Contiene los valores de todas las estadisticas a sumar.
         Dictionary<StatusEffect.StatsEnum, float> multiplierStatsToChange = new Dictionary<StatusEffect.StatsEnum, float>(); //Contiene los valores de todas las estadisticas a multiplicar.
@@ -260,7 +289,7 @@ public partial class BaseCharacter : CharacterBody3D
         {
             if (statChange == null) // Si por alguna razon es nulo, se elimina de la lista.
             {
-                RemoveStatEffect(statChange);
+                RemoveStatusEffect(statChange);
                 continue;
             }
 
@@ -433,7 +462,7 @@ public partial class BaseCharacter : CharacterBody3D
 
     /// <summary>
     /// Comprueba los valores de las estadisticas del personaje para ver si son validas.
-    /// Asigna valores por defecto en caso de que haya alguna estadistica no valida.
+    /// Asigna valores minimos en caso de que haya alguna estadistica no valida.
     /// </summary>
     protected virtual void CheckStatsValues()
     {

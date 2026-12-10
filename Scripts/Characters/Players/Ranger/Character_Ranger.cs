@@ -134,9 +134,9 @@ public partial class Character_Ranger : BasePlayerCharacter
 			base.Movement(direction, speed, gravityStrength, delta);
 	}
 
-	public override void TakeDamage(float incomingDamage, Vector3 incomingAttackDirection)
+	public override void TakeDamage(float incomingDamage, Vector3 incomingAttackDirection, float defensePiercePercent)
 	{
-		base.TakeDamage(incomingDamage, incomingAttackDirection);
+		base.TakeDamage(incomingDamage, incomingAttackDirection, defensePiercePercent);
 	}
 
 	protected override void CharacterDies()
@@ -403,6 +403,6 @@ public partial class Character_Ranger : BasePlayerCharacter
 	protected void UltimateAttack()
 	{
 		GD.Print($"{Name}: Ultimate skill has started");
-		AddStatChange(ultimate_Buff);
+		AddStatusEffect(ultimate_Buff);
 	}
 }

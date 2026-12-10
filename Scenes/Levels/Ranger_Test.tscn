@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://c043gbum8r3gl" path="res://Scenes/Characters/Players/Ranger/Character_Ranger.tscn" id="1_rj4m8"]
 [ext_resource type="Script" uid="uid://4fw5v3wkatok" path="res://Scripts/Misc/CameraController.cs" id="2_myjg4"]
 [ext_resource type="PackedScene" uid="uid://b8qlc8oci1tbn" path="res://Scenes/Characters/Enemies/TestSlime/Character_EnemySlime.tscn" id="2_qrr80"]
+[ext_resource type="Texture2D" uid="uid://cv8gfuxcp1nh3" path="res://Sprites/SlimeBall.png" id="4_2g6jj"]
+[ext_resource type="Script" uid="uid://kge748wa05o8" path="res://Scenes/Characters/Players/Ranger/NewMouseAim.cs" id="5_oodai"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_njnsn"]
 size = Vector3(50.123596, 1, 38.105225)
@@ -94,3 +96,11 @@ mesh = SubResource("BoxMesh_0my43")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=9326350]
 transform = Transform3D(0.89348334, 0.40494582, -0.19418186, 0.2644492, -0.12493034, 0.9562736, 0.36297983, -0.90576565, -0.21871078, 0, 18.086327, 0)
 shadow_enabled = true
+
+[node name="MouseTarget" type="Sprite3D" parent="." unique_id=28720411 node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, -4.369217, 0, 0)
+pixel_size = 0.08
+texture_filter = 2
+texture = ExtResource("4_2g6jj")
+script = ExtResource("5_oodai")
+camera = NodePath("../Camera3D")

@@ -21,7 +21,7 @@ public partial class BaseAttack : CharacterBody3D
     protected Vector3 attackSpawnPosition; /// El punto en el espacion 3D en el que spawnea el ataque.
     protected Timer attackTimer = new Timer(); /// Timer para el tiempo de vida de el ataque. Cuando este timer termina, se llamara al metodo Die().
     protected List<BaseCharacter> attackTargets; /// Una lista que contiene todos los objetivos del ataque. Si la lista contiene algun elemento, el ataque ignorara todos los personajes que no estan en la lista, y si la lista esta vacia, se atacara a cualquier enemigo.
-
+    protected bool isProyectile = false; /// Determina si el ataque se considera como un proyectil o no. La variable se inicializa automaticamente en Ready(), dependiendo de el valor de ProyectileSpeed.
 
     private const float RayHeight = 0.8f; //Altura del rayo (pecho).
 
@@ -60,6 +60,7 @@ public partial class BaseAttack : CharacterBody3D
         {
             TopLevel = true;
             attackHitboxArea3D.BodyEntered += OnBodyEntered; //Solo los proyectiles se destruyen al tocar una pared.
+            isProyectile = true;
         }
 
         attackHitboxArea3D.AreaEntered += OnAreaEntered;
@@ -75,31 +76,47 @@ public partial class BaseAttack : CharacterBody3D
         PlaceAttack(attackDirectionAngle, attackSpawnPosition); //Inicializa la posicion y direccion del ataque.
     }
 
+    /// <summary>
+    /// Los ataques solo necesitan procesar el movimiento en caso de ser un proyectil. Hijos pueden anadir funcionalidad.
+    /// </summary>
+    public override void _PhysicsProcess(double delta)
+	{
+        if (isProyectile)
+        {
+            Velocity = attackDirectionAngle * stats.ProjectileSpeed;
+            MoveAndSlide();
+        } 
+	}
+
     protected virtual void OnAreaEntered(Area3D area)
     {
-        GD.Print("Test1");
-        if (area.GetParent() is BaseCharacter target && target.damageTriggerArea3D == area && target != ownerCharacter)
+        if (area.GetParent() is BaseCharacter target && target.damageTriggerArea3D == area && target != ownerCharacter) ///Comprueba que el Area3D es un BaseCharacter.
         {
-            GD.Print("Test2");
-            if (attackTargets.Contains(target) || attackTargets.Count == 0)
+            if (attackTargets.Contains(target) || attackTargets.Count == 0) /// Comprueba si el BaseCharacter es un objetivo valido
             {
-                GD.Print("Test3");
-                if (IsWallBetween(target)) //Hay una pared entre el atacante y el enemigo.
+                if (IsWallBetween(target)) ///Hay una pared entre el atacante y el enemigo.
                 {
                     GD.Print($"{Name}: {ownerCharacter.Name} no puede golpear a {target.Name} porque hay una pared entre ellos.");
 
-                    if (stats.ProjectileSpeed != 0)
-                        EndAttack(); //Proyectil: se destruye.
+                    if (isProyectile) /// Si es un proyectil, se destruye.
+                        EndAttack(); 
 
                     return; //Melee: no hace daño, pero el ataque sigue vivo.
                 }
 
-
-                target.TakeDamage(stats.FinalDamage, attackDirectionAngle);
+                HurtTarget(target, stats.FinalDamage, attackDirectionAngle, 0);
             }
         }
-
     }
+
+    protected virtual void HurtTarget(BaseCharacter target, float damage, Vector3 attackDirection, float armorPenetration)
+    {
+        target.TakeDamage(damage, attackDirection, armorPenetration);
+        
+        if (isProyectile) /// Si es un proyectil, se destruye.
+            EndAttack(); 
+    }
+
     protected virtual void OnBodyEntered(Node3D body)
     {
         if (body == ownerCharacter || body is BaseCharacter)

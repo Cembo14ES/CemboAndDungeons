@@ -76,9 +76,9 @@ public partial class Character_Melee : BasePlayerCharacter
 		base.Movement(direction, horizontalSpeed, verticalSpeed, delta);
 	}
 
-    public override void TakeDamage(float incomingDamage, Vector3 incomingAttackDirection)
+    public override void TakeDamage(float incomingDamage, Vector3 incomingAttackDirection, float defensePiercePercent)
 	{
-		base.TakeDamage(incomingDamage, incomingAttackDirection);
+		base.TakeDamage(incomingDamage, incomingAttackDirection, defensePiercePercent);
 	}
 
 	protected override void CharacterDies()
@@ -150,7 +150,7 @@ public partial class Character_Melee : BasePlayerCharacter
 	protected void SkillAttack(BaseCharacter owner, Vector3 direction, Vector3 position)
 	{
 		GD.Print($"{Name}: Realizando habilidad de ataque.");
-		AddStatChange(skill_MovementDebuff);
+		AddStatusEffect(skill_MovementDebuff);
 
 		Attack_Melee_Skill skill = skill_AttackScene.Instantiate<Attack_Melee_Skill>();
 		skill.Setup(owner, new List<BaseCharacter>(), direction, position, stats.Damage);
@@ -167,7 +167,7 @@ public partial class Character_Melee : BasePlayerCharacter
 
 		currentAttackState = CurrentAttackState.UltimateAttack;
 
-		AddStatChange(ultimate_Buff);
+		AddStatusEffect(ultimate_Buff);
 
 		ultimate_CooldownEmpty = false;
 		ultimate_CooldownTimer.Start();
@@ -205,7 +205,7 @@ public partial class Character_Melee : BasePlayerCharacter
 	private void onSkillAttackTimeout()
 	{
 		GD.Print($"{Name}: Habilidad de ataque Finalizado.");
-		RemoveStatEffect(skill_MovementDebuff);
+		RemoveStatusEffect(skill_MovementDebuff);
 		currentAttackState = CurrentAttackState.None;
 		skill_CooldownTimer.Start();
 	}

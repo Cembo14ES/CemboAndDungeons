@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://4fw5v3wkatok" path="res://Scripts/Misc/CameraController.cs" id="1_2blu7"]
 [ext_resource type="PackedScene" uid="uid://c043gbum8r3gl" path="res://Scenes/Characters/Players/Ranger/Character_Ranger.tscn" id="2_angml"]
 [ext_resource type="PackedScene" uid="uid://b8qlc8oci1tbn" path="res://Scenes/Characters/Enemies/TestSlime/Character_EnemySlime.tscn" id="3_3oe4a"]
+[ext_resource type="Texture2D" uid="uid://cv8gfuxcp1nh3" path="res://Sprites/SlimeBall.png" id="4_3oe4a"]
+[ext_resource type="Script" uid="uid://kge748wa05o8" path="res://Scenes/Characters/Players/Ranger/NewMouseAim.cs" id="5_s4u7g"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_njnsn"]
 size = Vector3(150, 1, 100)
@@ -403,3 +405,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.692749, 7.8520527, -9.2346
 
 [node name="CharacterEnemy3" parent="TestRoom" unique_id=8778370 instance=ExtResource("3_3oe4a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.692749, 7.8520527, 4.075035)
+
+[node name="MouseTarget" type="Sprite3D" parent="." unique_id=37154914 node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, -4.369217, 0, 0)
+pixel_size = 0.08
+texture_filter = 2
+texture = ExtResource("4_3oe4a")
+script = ExtResource("5_s4u7g")
+camera = NodePath("../Camera3D")

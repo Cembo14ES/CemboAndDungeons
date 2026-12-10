@@ -201,7 +201,6 @@ floor_constant_speed = true
 floor_snap_length = 3.0
 script = ExtResource("1_n0k5y")
 main_Scene = ExtResource("2_2o0ak")
-main_MaxChargeTime = 2.0
 main_MaxChargeDamageMultiplier = 3.0
 main_VerticalDetectionArea3D = NodePath("CharacterSprites/PointerArrow/HeightDetectionArea")
 main_VerticalDetectionShape3D = NodePath("CharacterSprites/PointerArrow/HeightDetectionArea/HeightDetectionShape")

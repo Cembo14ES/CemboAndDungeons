@@ -39,9 +39,9 @@ public partial class Character_EnemySlime : BaseCharacter
 		base.Movement(direction, horizontalSpeed, verticalSpeed, delta);
 	}
 
-	public override void TakeDamage(float incomingDamage, Vector3 incomingAttackDirection)
+	public override void TakeDamage(float incomingDamage, Vector3 incomingAttackDirection, float defensePiercePercent)
 	{
-		base.TakeDamage(incomingDamage, incomingAttackDirection);
+		base.TakeDamage(incomingDamage, incomingAttackDirection, defensePiercePercent);
 	}
 
 	protected override void CharacterDies()
